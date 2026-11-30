@@ -19,6 +19,7 @@ export const skillsData = [
   'GitHub',
   'OpenCV',
   'Linux',
+  'Docker',
   'Android',
   'UI/UX',
   'Figma',

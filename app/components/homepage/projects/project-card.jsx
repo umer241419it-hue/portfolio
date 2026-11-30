@@ -135,6 +135,15 @@ function ProjectCard({
                 <span className="text-gray-400">{`',`}</span>
               </div>
 
+              {project.architecture && (
+                <div className="ml-4 sm:ml-6 lg:ml-8 mr-2">
+                  <span className="text-white">architecture:</span>
+                  <span className="text-gray-400">{` '`}</span>
+                  <span className="text-violet-400">{project.architecture}</span>
+                  <span className="text-gray-400">{`',`}</span>
+                </div>
+              )}
+
               {project.deployment && (
                 <div className="ml-4 sm:ml-6 lg:ml-8 mr-2">
                   <span className="text-white">deployment:</span>

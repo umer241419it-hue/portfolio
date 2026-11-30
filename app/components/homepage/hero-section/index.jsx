@@ -149,7 +149,7 @@ function HeroSection() {
                 <div>
                   <span className="ml-4 lg:ml-6 mr-2 text-white">topProject:</span>
                   <span className="text-gray-400">{`'`}</span>
-                  <span className="text-amber-300">SentinelVision (SIH 2026 - AI Pipeline Integrity)</span>
+                  <span className="text-amber-300">Facy (AWS Serverless Face Recognition)</span>
                   <span className="text-gray-400">{`',`}</span>
                 </div>
                 <div className="ml-4 lg:ml-6 mr-2">

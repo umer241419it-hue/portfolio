@@ -1,44 +1,82 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import ProjectCard from './project-card';
 
-const HEADER_HEIGHT = 56; // 56px (--stack-header-h)
+const DESKTOP_HEADER_HEIGHT = 56; // 56px (--stack-header-h on lg+)
+const MOBILE_HEADER_HEIGHT = 44;  // 44px (--stack-header-h on <lg)
 
 export default function ProjectsClient({ projects = [] }) {
   const [navHeight, setNavHeight] = useState(76);
+  const [isDesktop, setIsDesktop] = useState(true);
   const [collapsedMap, setCollapsedMap] = useState({});
+  const containerRef = useRef(null);
+  const maxEndYRef = useRef(0);
 
-  // 1. Measure real navbar height dynamically
+  // 1. Measure real navbar height, desktop breakpoint, and max stack bottom dynamically
   useEffect(() => {
-    const measureNav = () => {
+    const measureLayout = () => {
+      const desktop = window.innerWidth >= 1024;
+      setIsDesktop(desktop);
+
+      let currentNavH = 76;
       const nav = document.querySelector('nav');
       if (nav) {
         const rect = nav.getBoundingClientRect();
         const height = Math.round(rect.height);
         if (height > 0) {
+          currentNavH = height;
           setNavHeight(height);
         }
       }
+
+      const hdrH = desktop ? DESKTOP_HEADER_HEIGHT : MOBILE_HEADER_HEIGHT;
+      const base = desktop ? currentNavH + 16 : 16;
+      let maxEndY = 0;
+      for (let i = 0; i < projects.length; i++) {
+        const cardEl = document.getElementById(`project-card-${i}`);
+        if (cardEl) {
+          const stickyY = base + i * hdrH;
+          const cardH = cardEl.getBoundingClientRect().height;
+          maxEndY = Math.max(maxEndY, stickyY + cardH);
+        }
+      }
+      maxEndYRef.current = maxEndY;
     };
 
-    measureNav();
-    window.addEventListener('resize', measureNav);
-    return () => window.removeEventListener('resize', measureNav);
-  }, []);
+    measureLayout();
+    const raf = window.requestAnimationFrame(measureLayout);
+    window.addEventListener('resize', measureLayout);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('resize', measureLayout);
+    };
+  }, [projects.length]);
 
-  const baseTop = navHeight + 16;
+  const headerHeight = isDesktop ? DESKTOP_HEADER_HEIGHT : MOBILE_HEADER_HEIGHT;
+  const baseTop = isDesktop ? navHeight + 16 : 16;
 
-  // 2. Detect which cards are currently collapsed (covered by subsequent cards)
-  const updateCollapsedState = useCallback(() => {
-    const isLg = typeof window !== 'undefined' && window.innerWidth >= 1024;
+  // 2. Keep all cards exiting in lockstep and detect which cards are collapsed behind subsequent cards
+  const updateScrollState = useCallback(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!isLg || prefersReducedMotion) {
+    if (prefersReducedMotion) {
+      if (containerRef.current) {
+        containerRef.current.style.setProperty('--stack-shift', '0px');
+      }
       setCollapsedMap({});
       return;
+    }
+
+    let shift = 0;
+    if (containerRef.current && maxEndYRef.current > 0) {
+      const containerBottom = containerRef.current.getBoundingClientRect().bottom;
+      if (containerBottom < maxEndYRef.current + 2) {
+        shift = maxEndYRef.current + 2 - containerBottom;
+      }
+      containerRef.current.style.setProperty('--stack-shift', `${shift}px`);
     }
 
     const nextCollapsed = {};
@@ -46,26 +84,25 @@ export default function ProjectsClient({ projects = [] }) {
       const nextCardEl = document.getElementById(`project-card-${i + 1}`);
       if (nextCardEl) {
         const nextRect = nextCardEl.getBoundingClientRect();
-        const nextStickyTop = baseTop + (i + 1) * HEADER_HEIGHT;
-        // Next card is sticking if its top has reached or passed its sticky offset
+        const nextStickyTop = baseTop + (i + 1) * headerHeight - shift;
         nextCollapsed[i] = nextRect.top <= nextStickyTop + 4;
       }
     }
-    setCollapsedMap(nextCollapsed);
-  }, [projects.length, baseTop]);
+    setCollapsedMap((prev) => {
+      for (let i = 0; i < projects.length - 1; i++) {
+        if (Boolean(prev[i]) !== Boolean(nextCollapsed[i])) {
+          return nextCollapsed;
+        }
+      }
+      return prev;
+    });
+  }, [projects.length, baseTop, headerHeight]);
 
   useEffect(() => {
-    updateCollapsedState();
+    updateScrollState();
 
-    let ticking = false;
     const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateCollapsedState();
-          ticking = false;
-        });
-        ticking = true;
-      }
+      updateScrollState();
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -74,18 +111,18 @@ export default function ProjectsClient({ projects = [] }) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [updateCollapsedState]);
+  }, [updateScrollState]);
 
   return (
     <div
-      className="w-full mx-auto flex flex-col gap-8 lg:gap-10"
+      ref={containerRef}
+      className="w-full mx-auto flex flex-col gap-6 sm:gap-8 lg:gap-10"
       style={{
         '--nav-h': `${navHeight}px`,
-        '--stack-header-h': `${HEADER_HEIGHT}px`,
       }}
     >
       {projects.map((project, index) => {
-        const stickyTop = baseTop + index * HEADER_HEIGHT;
+        const stickyTop = baseTop + index * headerHeight;
         const isCollapsed = Boolean(collapsedMap[index]);
 
         return (
@@ -102,15 +139,15 @@ export default function ProjectsClient({ projects = [] }) {
               total={projects.length}
               stickyTop={stickyTop}
               isCollapsed={isCollapsed}
-              headerHeight={HEADER_HEIGHT}
+              headerHeight={headerHeight}
             />
           </React.Fragment>
         );
       })}
 
-      {/* In-flow bottom spacer on desktop so all 5 tabs remain fully stacked and accessible */}
+      {/* In-flow bottom spacer so all 5 tabs remain fully stacked and accessible */}
       <div
-        className="hidden lg:block w-full h-[95vh] pointer-events-none"
+        className="block w-full h-[55vh] lg:h-[95vh] pointer-events-none"
         aria-hidden="true"
       />
     </div>

@@ -38,7 +38,7 @@ function AboutSection() {
               width={280}
               height={290}
               alt={personalData.name}
-              className="rounded-lg transition-all duration-500 grayscale hover:grayscale-0 hover:scale-105 cursor-pointer w-56 sm:w-64 lg:w-72 max-w-[280px] h-auto"
+              className="rounded-lg transition-all duration-500 lg:grayscale lg:hover:grayscale-0 hover:scale-105 cursor-pointer w-56 sm:w-64 lg:w-72 max-w-[280px] h-auto"
             />
           </div>
         )}

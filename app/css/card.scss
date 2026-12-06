@@ -1,6 +1,14 @@
 :root {
   --nav-h: 76px;
-  --stack-header-h: 56px;
+  --stack-header-h: 44px;
+  --stack-top-base: 16px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --stack-header-h: 56px;
+    --stack-top-base: calc(var(--nav-h) + 16px);
+  }
 }
 
 .glow-container {
@@ -100,10 +108,10 @@
   mask-composite: intersect;
 }
 
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .sticky-project-card {
     position: sticky !important;
-    top: calc(var(--nav-h) + 16px + var(--i) * var(--stack-header-h)) !important;
+    top: calc(var(--stack-top-base) + var(--i) * var(--stack-header-h) - var(--stack-shift, 0px)) !important;
     z-index: calc(10 + var(--i) * 10) !important;
   }
 }
@@ -114,4 +122,11 @@
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
+}
+
+@media (max-width: 1023px) {
+  .project-card-body {
+    max-height: calc(100dvh - var(--stack-top-base, 16px) - (var(--i) + 1) * var(--stack-header-h, 44px) - 16px);
+    overflow-y: auto;
+  }
 }

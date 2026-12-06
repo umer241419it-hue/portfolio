@@ -14,9 +14,9 @@ Information Technology undergraduate with hands-on experience in full-stack web 
 
 ## Featured Projects
 
-1. **BookInn** *(React, Node.js, Express, MongoDB, Razorpay API, AWS EC2)*
-   - Full-stack MERN hotel booking platform with role-based access control, separate user/admin views, category-based search, live room availability, and user-specific booking management.
-   - Integrated Razorpay payments with cancellation/refund workflows and transaction tracking; deployed on AWS EC2 with automated deployment scripting.
+1. **BookInn** *(React, Node.js, Express, MongoDB Atlas, AWS Lambda, S3, CloudFront, AWS EC2, Amazon Bedrock, GitHub Actions)*
+   - Full-stack hotel booking platform with user and admin roles, live availability, Razorpay payments with refund handling, and an AI booking assistant on Amazon Bedrock that drafts bookings and cancellations for user confirmation.
+   - Deployed on AWS (S3, CloudFront, Lambda) with GitHub Actions CI/CD. Previously deployed on EC2 and redeployable via the user-data script in the repo.
 2. **Rebel Radio** *(React, Vite, JavaScript, React Router, localStorage, AWS S3)*
    - Responsive music streaming app with persistent HTML5 audio playback across route changes using a centralized React PlayerContext.
    - Persistent Favorites and custom Playlists with localStorage and React Portal-based playlist controls. Deployed on AWS S3 as a static site.

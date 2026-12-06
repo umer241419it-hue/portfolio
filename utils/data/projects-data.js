@@ -19,6 +19,24 @@ export const projectsData = [
   },
   {
     id: 2,
+    name: 'BookInn',
+    description: "Full-stack hotel booking platform with user and admin roles, live room availability, and category-based search. Razorpay payments (test mode) with server-side verification, cancellation and automatic refund handling. Includes an AI booking assistant built on Amazon Bedrock that searches rooms, shows a user's bookings, and drafts bookings or cancellations that only execute after the user confirms.",
+    deployment: '',
+    architecture: "Deployed on AWS (S3, CloudFront, Lambda) with GitHub Actions CI/CD. Previously deployed on EC2 and can be redeployed anytime using the user-data script in the repo. Full architecture details are in the GitHub repo.",
+    tools: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB Atlas', 'AWS Lambda', 'S3', 'CloudFront', 'AWS EC2', 'Amazon Bedrock', 'GitHub Actions', 'Razorpay API'],
+    myRole: 'Full Stack Developer',
+    role: 'Full Stack Developer',
+    code: 'https://github.com/umer241419it-hue/BookInn',
+    demo: 'https://d3vr3g3neb5vsa.cloudfront.net/',
+    links: {
+      code: 'https://github.com/umer241419it-hue/BookInn',
+      demo: 'https://d3vr3g3neb5vsa.cloudfront.net/'
+    },
+    liveLinkNote: "Sign up with any email to try it. Payments run in Razorpay test mode. The AI assistant is available after login and has a daily usage limit.",
+    isFeatured: false
+  },
+  {
+    id: 3,
     name: 'SentinelVision',
     status: 'Working prototype - Smart India Hackathon 2026 (internal round cleared)',
     description: 'Offline integrity assurance for computer vision pipelines (SIH 2026, PS 26228). Flags suspicious training data, backdoored or substituted models, and tampered or replayed inference outputs, then produces an Ed25519-signed report with a tamper-evident audit trail. Findings are anchored on a Hyperledger Fabric ledger with multi-org endorsement.',
@@ -33,23 +51,6 @@ export const projectsData = [
       demo: ''
     },
     liveLinkNote: '',
-    isFeatured: false
-  },
-  {
-    id: 3,
-    name: 'BookInn',
-    description: "Full-stack MERN hotel booking platform with role-based access control, separate user/admin views, category-based search, live room availability, and user-specific booking management. Integrated Razorpay payments (test mode) with cancellation/refund workflows and transaction tracking.",
-    deployment: "Originally deployed on AWS EC2 with an automated deployment script (documented in the repo README, redeployable anytime). The live demo runs on Vercel (frontend), Render (backend) and MongoDB Atlas (database) to keep hosting costs near zero.",
-    tools: ['React', 'Node.js', 'Express', 'MongoDB', 'MongoDB Atlas', 'Razorpay API', 'AWS EC2', 'Vercel', 'Render'],
-    myRole: 'Full Stack Developer',
-    role: 'Full Stack Developer',
-    code: 'https://github.com/umer241419it-hue/BookInn',
-    demo: 'https://book-inn-sigma.vercel.app/',
-    links: {
-      code: 'https://github.com/umer241419it-hue/BookInn',
-      demo: 'https://book-inn-sigma.vercel.app/'
-    },
-    liveLinkNote: "First load may take a few seconds while the free-tier backend wakes up.",
     isFeatured: false
   },
   {

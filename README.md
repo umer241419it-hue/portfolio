@@ -7,7 +7,7 @@ Personal portfolio website built with **Next.js** and **Tailwind CSS**.
 Information Technology undergraduate with hands-on experience in full-stack web development, cloud computing, and Android development. Skilled in React, Java, JavaScript, Node.js, MongoDB, and AWS, with experience building and deploying real-world applications.
 
 - **Name:** Mohammad Umer Kadiwal
-- **Headline:** Third Year B.E. Information Technology student | Mumbai, India
+- **Headline:** T.E. IT student | Mumbai, India
 - **Email:** [umer.241419.it@mhssce.ac.in](mailto:umer.241419.it@mhssce.ac.in)
 - **GitHub:** [https://github.com/umer241419it-hue](https://github.com/umer241419it-hue)
 - **Education:** Bachelor of Engineering – Information Technology, Anjuman-I-Islam's M.H. Saboo Siddik College of Engineering, Mumbai University (2024–2028, CGPA 9.13/10)

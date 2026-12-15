@@ -131,7 +131,7 @@ function HeroSection() {
                 <div>
                   <span className="ml-4 lg:ml-6 mr-2 text-white">education:</span>
                   <span className="text-gray-400">{`'`}</span>
-                  <span className="text-cyan-400">B.E. in IT, MHSSCE (CGPA: 9.13/10)</span>
+                  <span className="text-cyan-400">T.E. IT, MHSSCE (CGPA: 9.13/10)</span>
                   <span className="text-gray-400">{`',`}</span>
                 </div>
                 <div>

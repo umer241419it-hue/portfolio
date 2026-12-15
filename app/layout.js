@@ -13,11 +13,11 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata = {
   title: "Mohammad Umer Kadiwal | Portfolio",
   description:
-    "Third Year B.E. Information Technology student | Mumbai, India. Information Technology undergraduate with hands-on experience in full-stack web development, cloud computing, and Android development. Skilled in React, Java, JavaScript, Node.js, MongoDB, and AWS.",
+    "T.E. IT student | Mumbai, India. Information Technology undergraduate with hands-on experience in full-stack web development, cloud computing, and Android development. Skilled in React, Java, JavaScript, Node.js, MongoDB, and AWS.",
   openGraph: {
     title: "Mohammad Umer Kadiwal | Portfolio",
     description:
-      "Third Year B.E. Information Technology student | Mumbai, India. Skilled in React, Java, JavaScript, Node.js, MongoDB, and AWS.",
+      "T.E. IT student | Mumbai, India. Skilled in React, Java, JavaScript, Node.js, MongoDB, and AWS.",
     url: "https://github.com/umer241419it-hue",
     siteName: "Mohammad Umer Kadiwal Portfolio",
     type: "website",

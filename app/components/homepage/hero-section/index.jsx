@@ -135,9 +135,9 @@ function HeroSection() {
                   <span className="text-gray-400">{`',`}</span>
                 </div>
                 <div>
-                  <span className="ml-4 lg:ml-6 mr-2 text-white">certification:</span>
+                  <span className="ml-4 lg:ml-6 mr-2 text-white">certifications:</span>
                   <span className="text-gray-400">{`'`}</span>
-                  <span className="text-cyan-400">AWS Certified Cloud Practitioner</span>
+                  <span className="text-cyan-400">AWS Certified Cloud &amp; AI Practitioner</span>
                   <span className="text-gray-400">{`',`}</span>
                 </div>
                 <div>

@@ -91,11 +91,6 @@ function Certifications() {
                             {cert.title}
                           </p>
                           <p className="text-sm sm:text-base text-gray-300">{cert.issuer}</p>
-                          {cert.validationNumber && (
-                            <p className="text-[11px] sm:text-xs text-gray-400 mt-1 font-mono">
-                              Validation: {cert.validationNumber}
-                            </p>
-                          )}
                         </div>
                       </div>
                     </a>

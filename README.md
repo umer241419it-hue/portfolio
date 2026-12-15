@@ -30,6 +30,7 @@ Information Technology undergraduate with hands-on experience in full-stack web 
 ## Certifications
 
 - **AWS Certified Cloud Practitioner** (Amazon Web Services)
+- **AWS Certified AI Practitioner** (Amazon Web Services)
 
 ## Community & Leadership Experience
 
